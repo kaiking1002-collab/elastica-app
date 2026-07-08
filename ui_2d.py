@@ -369,14 +369,6 @@ def render_2d_elastica_tool():
                         use_container_width=True, hide_index=True,
                     )
 
-                st.info(
-                    f"★ 最小 = 計算された平衡枝の中で全ポテンシャルが最小（Mode {_min_pi_mode}）。  \n"
-                    "曲げエネルギー最小のモードが、必ずしも外力下で安定なモードとは限りません。"
-                    "外力がある場合は、外力仕事を含む全ポテンシャルエネルギー "
-                    "Π = E_bend − W_ext を比較する必要があります。"
-                    "ただし、厳密な安定性判定には各平衡解の二階変分解析が必要です。"
-                )
-
                 # 各モード詳細
                 st.markdown("---")
                 st.markdown("##### 各モードの詳細")
@@ -624,20 +616,6 @@ def render_2d_elastica_tool():
             \phi_{\text{lower}} = \arcsin\!\left(\frac{\sin(\alpha/2)}{p}\right), \qquad
             m_1 = 1 - p^2 \text{ で安定化}
         """)
-        st.markdown("**角度回復（arcsin 主値）**")
-        st.latex(r"""
-            \sin\tfrac{\theta}{2} = p\cdot\mathrm{sn}(u,m), \qquad
-            \cos\tfrac{\theta}{2} = \mathrm{dn}(u,m) > 0
-        """)
-        st.latex(r"""
-            \theta = 2\arcsin\!\left(p\cdot\mathrm{sn}(u,m)\right) \in (-\pi,\pi), \qquad
-            \psi = \theta - \alpha
-        """)
-        st.caption(
-            "inflectional elastica では 0<p<1 のとき cos(θ/2)=dn が全域で正なので "
-            "θ/2 は (−π/2, π/2) に収まり、arcsin 主値で折り返しは起きません。"
-        )
-
     # ── タブ3: 複数形状比較 ───────────────────────────────────────────────
     PARAM_CURRENT = {
         "α（荷重の向き）[deg]": alpha_deg,
